@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
-  <img src="./assets/banner-light.svg" width="100%" alt="Priel Krishtal, junior software developer building production systems with ML and AI"/>
+  <source media="(prefers-color-scheme: dark)" srcset="./banner-dark.svg">
+  <img src="./banner-light.svg" width="100%" alt="Priel Krishtal, junior software developer building production systems with ML and AI"/>
 </picture>
 
 <a href="https://linkedin.com/in/prielkrishtal"><img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin-white&logoColor=white" alt="LinkedIn"/></a>
