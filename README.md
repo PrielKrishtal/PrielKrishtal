@@ -1,66 +1,82 @@
-# Priel Krishtal
+<div align="center">
 
-Backend engineer in training. CS @ Afeka College (2024–2027), Israel.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+  <img src="./assets/banner-light.svg" width="100%" alt="Priel Krishtal, junior software developer building production systems with ML and AI"/>
+</picture>
 
-I build event-driven pipelines, async APIs, and AI-integrated backend systems —
-with a focus on production quality: FSMs, idempotency, structured logging, and fault tolerance baked in from the start.
+<a href="https://linkedin.com/in/prielkrishtal"><img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin-white&logoColor=white" alt="LinkedIn"/></a>
+<a href="https://prielkrishtal.github.io"><img src="https://img.shields.io/badge/Portfolio-111827?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio"/></a>
+<a href="https://linkedin.com/in/prielkrishtal"><img src="https://img.shields.io/badge/CV-available_on_request-374151?style=for-the-badge&labelColor=111827" alt="CV available on request via LinkedIn"/></a>
 
-📬 [LinkedIn](https://linkedin.com/in/prielkrishtal) · [CV available on request]
+</div>
+
+<br/>
+
+Final-year Computer Science student at Afeka College of Engineering. I design, build and deploy software end to end, with a focus on reliable backend systems and applied AI.
+I currently run two systems in production: **FilingBot**, an event-driven pipeline that has processed over 570 live SEC filings, and **ClarityScan**, an OCR platform for Hebrew and English receipts.
+I am looking for a part-time software engineering role in Israel.
+
+---
+
+## Now building
+
+### [Hebrew Prompt Compression](https://github.com/PrielKrishtal/hebrew-prompt-compression) · final-year project
+
+![Status](https://img.shields.io/badge/status-in_development-F59E0B?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
+![DictaBERT](https://img.shields.io/badge/DictaBERT-1F2937?style=for-the-badge)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+
+A local proxy that removes low-value Hebrew words from prompts before they reach an LLM API, to cut token cost without hurting the answer.
+Currently in R&D: building the teacher-student distillation pipeline, from LLM teacher selection to labeled training data for a Hebrew BERT classifier.
 
 ---
 
 ## Projects
 
-### [FilingBot](https://github.com/PrielKrishtal/FilingBot) — Event-Driven SEC Insider Trading Pipeline
-4-stage async ETL over Redis Streams consumer groups (ingestion → classification → enrichment → notification).  
-LLM classification via Groq/Llama 3.3 70B with Pydantic-enforced boundaries. RAG over 10-Q filings using sentence-transformers + ChromaDB. Telegram Q&A interface.  
-`Python` `FastAPI` `Redis Streams` `PostgreSQL` `ChromaDB` `Groq API` `Docker Compose`
+### [FilingBot](https://github.com/PrielKrishtal/FilingBot) · insider-trading alerts from SEC filings
 
-### [ClarityScan](https://github.com/PrielKrishtal/clarity-scan) — AI-Powered Receipt Management SaaS
-Non-blocking OCR pipeline (Google Cloud Vision + FastAPI BackgroundTasks) with typed FSM enforced at the DB layer.  
-OpenCV preprocessing (Gaussian blur → Otsu → 4-point homography) — ~70% accuracy boost on degraded Hebrew/English receipts.  
-`Python` `FastAPI` `React 18` `PostgreSQL` `OpenCV` `Google Cloud Vision` `Docker` `GitHub Actions`
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Redis Streams](https://img.shields.io/badge/Redis_Streams-FF4438?style=for-the-badge&logo=redis&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-gpt--oss--120b-F55036?style=for-the-badge)
+![Docker Compose](https://img.shields.io/badge/Docker_Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Oracle Cloud](https://custom-icon-badges.demolab.com/badge/Oracle_Cloud-F80000?style=for-the-badge&logo=oracle&logoColor=white)
+![Sentry](https://img.shields.io/badge/Sentry-362D59?style=for-the-badge&logo=sentry&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+
+Watches SEC EDGAR for insider trades (Form 4), scores them, and sends Telegram alerts. Runs 24/7 on an Oracle Cloud VM.
+
+- **570+** live filings processed. Rules handle routine grants and tax withholding, which cut LLM calls by **67%**.
+- Redis Streams consumer groups between services; LLM output validated with Pydantic, one retry, then a dead-letter queue.
+- Duplicates rejected by a Postgres unique constraint; Sentry on 4 services; Docker image cut from **1.8 GB to 427 MB**.
+
+### [ClarityScan](https://github.com/PrielKrishtal/clarity-scan) · AI receipt management
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
+![Google Vision](https://img.shields.io/badge/Google_Vision-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)
+![OCR](https://img.shields.io/badge/OCR-0F766E?style=for-the-badge)
+![Render](https://img.shields.io/badge/Render-000000?style=for-the-badge&logo=render&logoColor=white)
+
+Upload a receipt photo; OCR reads it in the background. Deployed on Render.
+
+- Non-blocking OCR pipeline (Google Cloud Vision + FastAPI background tasks); receipt status is a typed state machine enforced in the database.
+- OpenCV preprocessing (Gaussian blur, Otsu threshold, 4-point perspective transform) for degraded Hebrew and English receipts.
+- JWT + Argon2 auth; multi-currency ILS/USD with money stored as `Numeric(10,2)`.
 
 ---
 
-## Tech Stack
+## Tech stack
 
-**Languages**  
-![Python](https://img.shields.io/badge/Python-3670A0?style=flat-square&logo=python&logoColor=ffdd54)
-![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
-
-**Backend & APIs**  
-![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat-square&logo=fastapi)
-![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis_Streams-DC382D?style=flat-square&logo=redis&logoColor=white)
-![APScheduler](https://img.shields.io/badge/APScheduler-333333?style=flat-square)
-
-**AI / ML**  
-![Groq](https://img.shields.io/badge/Groq_API-F55036?style=flat-square&logo=groq&logoColor=white)
-![LLaMA](https://img.shields.io/badge/LLaMA_3.3_70B-0467DF?style=flat-square&logo=meta&logoColor=white)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-000000?style=flat-square)
-![sentence-transformers](https://img.shields.io/badge/sentence--transformers-FF6F00?style=flat-square&logo=huggingface&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-![Google Cloud Vision](https://img.shields.io/badge/Cloud_Vision_API-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-
-**Databases**  
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white)
-![ChromaDB](https://img.shields.io/badge/ChromaDB_(Vector_DB)-000000?style=flat-square)
-![SQLite](https://img.shields.io/badge/SQLite-07405E?style=flat-square&logo=sqlite&logoColor=white)
-![Alembic](https://img.shields.io/badge/Alembic-333333?style=flat-square)
-
-**Cloud & DevOps**  
-![AWS](https://img.shields.io/badge/AWS_(EC2·S3·Lambda)-FF9900?style=flat-square&logo=amazonaws&logoColor=white)
-[![Oracle Cloud](https://custom-icon-badges.demolab.com/badge/Oracle%20Cloud-F80000?logo=oracle&logoColor=white)](#)
-![Docker](https://img.shields.io/badge/Docker_Compose-0db7ed?style=flat-square&logo=docker&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-
-**Frontend**  
-![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+| | |
+|:--|:--|
+| **Languages** | ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white) ![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white) ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white) ![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge) |
+| **Backend** | ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=for-the-badge&logo=pydantic&logoColor=white) ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white) ![Redis](https://img.shields.io/badge/Redis_Streams-FF4438?style=for-the-badge&logo=redis&logoColor=white) |
+| **Data & AI** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white) ![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black) ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white) |
+| **Infra** | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black) ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white) ![Oracle Cloud](https://custom-icon-badges.demolab.com/badge/Oracle_Cloud-F80000?style=for-the-badge&logo=oracle&logoColor=white) |
