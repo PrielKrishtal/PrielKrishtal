@@ -64,7 +64,12 @@ Watches SEC EDGAR for insider trades (Form 4), scores them, and sends Telegram a
 ![OCR](https://img.shields.io/badge/OCR-0F766E?style=for-the-badge)
 ![Render](https://img.shields.io/badge/Render-000000?style=for-the-badge&logo=render&logoColor=white)
 
-Upload a receipt photo; OCR reads it in the background. Deployed on Render.
+Turns crumpled, low-light Hebrew and English receipt photos into structured ILS/USD expense data, ready for review and approval. Deployed on Render.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./clarityscan-dark.png">
+  <img src="./clarityscan-light.png" width="100%" alt="ClarityScan: a crumpled invoice photo turned into structured expense data"/>
+</picture>
 
 - Non-blocking OCR pipeline (Google Cloud Vision + FastAPI background tasks); receipt status is a typed state machine enforced in the database.
 - OpenCV preprocessing (Gaussian blur, Otsu threshold, 4-point perspective transform) for degraded Hebrew and English receipts.
