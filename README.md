@@ -49,10 +49,9 @@ Currently in R&D: building the teacher-student distillation pipeline, from LLM t
 
 Watches SEC EDGAR for insider trades (Form 4), scores them, and sends Telegram alerts. Runs 24/7 on an Oracle Cloud VM.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./filingbot-dark.png">
-  <img src="./filingbot-light.png" width="100%" alt="FilingBot: a real Telegram alert for an SEC Form 4 filing, classified by GPT-OSS 120B on Groq"/>
-</picture>
+<p align="center">
+  <img src="./alert.png" width="80%" alt="A real FilingBot Telegram alert: signal rating, the trade, and why it matters"/>
+</p>
 
 - **570+** live filings processed. Rules handle routine grants and tax withholding, which cut LLM calls by **67%**.
 - Redis Streams consumer groups between services; LLM output validated with Pydantic, one retry, then a dead-letter queue.
