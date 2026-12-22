@@ -49,13 +49,16 @@ Currently in R&D: building the teacher-student distillation pipeline, from LLM t
 
 Watches SEC EDGAR for insider trades (Form 4), scores them, and sends Telegram alerts. Runs 24/7 on an Oracle Cloud VM.
 
+Event-driven pipeline that watches SEC EDGAR for insider trades (Form 4), scores them, and sends Telegram alerts. Live 24/7 on Oracle Cloud since October 2026.
+
 <p align="center">
   <img src="./alert.png" width="80%" alt="A real FilingBot Telegram alert: signal rating, the trade, and why it matters"/>
 </p>
 
-- **570+** live filings processed. Rules handle routine grants and tax withholding, which cut LLM calls by **67%**.
-- Redis Streams consumer groups between services; LLM output validated with Pydantic, one retry, then a dead-letter queue.
-- Duplicates rejected by a Postgres unique constraint; Sentry on 4 services; Docker image cut from **1.8 GB to 427 MB**.
+- **18,000+** filings processed across **3,300+** companies, with **3,100+** high-signal trades surfaced.
+- **62%** of filings are resolved by rules, without an LLM call. The rest go to GPT-OSS 120B, with Pydantic-validated output and multi-model failover.
+- 4 Python microservices connected by Redis Streams consumer groups, with explicit acks, a dead-letter queue, and duplicates rejected at the database.
+- **60+** automated tests in CI, Sentry on all 4 services, nightly off-site PostgreSQL backups, and Docker images cut from **1.8 GB to 427 MB**.
 
 <br/>
 
